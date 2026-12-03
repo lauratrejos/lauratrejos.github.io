@@ -1,0 +1,55 @@
+name: Deploy a GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+
+      # Fotos ya procesadas de publicaciones anteriores: sin esto, cada
+      # publicación regeneraría todas las versiones de todas las fotos.
+      # La caché identifica cada foto por su contenido (scripts/lib/images.js),
+      # así que solo se procesan las nuevas o editadas.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .cache
+            dist/assets/img
+          key: fotos-${{ github.run_id }}
+          restore-keys: fotos-
+
+      - run: node scripts/build.js
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

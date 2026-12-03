@@ -1,0 +1,21 @@
+{
+  "domain": "lauratrejos.com",
+  "wordmark": "Laura Trejos",
+  "nav": {
+    "foto": "Foto",
+    "produ": "Producción",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "meta": {
+    "title": "Laura Trejos — Fotografía y Producción",
+    "description": "Portfolio de Laura Trejos, fotógrafa y productora audiovisual.",
+    "lang": "es"
+  },
+  "redes": {
+    "email": "hola@lauratrejos.com",
+    "telefono": "+34 600 000 000",
+    "instagram": "https://instagram.com/lauratrejos",
+    "instagramHandle": "@lauratrejos"
+  }
+}

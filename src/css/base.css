@@ -1,0 +1,296 @@
+/* ==========================================================================
+   base.css — reset, tipografía base y header fijo (secciones 3.3 y 4).
+   El header nunca hace scroll; solo el panel de contenido scrollea.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Respeta prefers-reduced-motion en todo el sitio: sin transiciones salvo
+   que un componente decida explícitamente lo contrario (ver 3.5 / 9). */
+*,
+*::before,
+*::after {
+  transition-duration: var(--dur);
+  transition-timing-function: var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Accesibilidad: foco visible (sección 9) ---------- */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.on-media :focus-visible,
+[data-on-media] :focus-visible {
+  outline-color: var(--on-media);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--gutter);
+  z-index: 1000;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 0.75em 1.25em;
+  transition: top var(--dur) var(--ease);
+}
+
+.skip-link:focus {
+  top: 0.5em;
+}
+
+/* ---------- Header fijo ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 300;
+  background: var(--bg);
+}
+
+.site-header--on-media {
+  background: transparent;
+}
+
+.site-header__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+}
+
+.wordmark {
+  display: block;
+  font-family: var(--font-brand);
+  font-size: var(--fs-wordmark);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration: none;
+  /* Bellerose trae mucho hueco inferior en sus métricas: sin esto el nombre
+     queda más bajo que el menú de la derecha. */
+  transform: translateY(-0.3em);
+}
+
+.site-header--on-media .wordmark {
+  color: var(--on-media);
+}
+
+.nav {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3em;
+  font-family: var(--font-nav);
+  font-size: var(--fs-nav);
+  white-space: nowrap;
+}
+
+.nav__link {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.site-header--on-media .nav__link {
+  color: var(--on-media);
+}
+
+.nav__link.is-active {
+  font-weight: 700;
+}
+
+.nav__sep {
+  opacity: 0.6;
+  font-weight: 400;
+}
+
+.nav__group {
+  position: relative;
+  display: inline-flex;
+}
+
+/* "Foto" por encima del desplegable: este empieza a media altura del link
+   (top: 45%, ver abajo) y su fondo blanco taparía la mitad inferior. */
+.nav__group > .nav__link {
+  position: relative;
+  z-index: 2;
+}
+
+/* Submenú de categorías de foto (sección 5.4): segunda línea del header,
+   visible siempre dentro de /foto/*, o desplegable con hover/focus sobre
+   "Foto" desde el resto de vistas de foto. */
+.submenu {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  height: var(--submenu-h);
+  padding: 0 var(--gutter);
+  font-family: var(--font-nav);
+  font-size: var(--fs-submenu);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.submenu::-webkit-scrollbar {
+  display: none;
+}
+
+.submenu__link {
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.submenu__link.is-active {
+  font-weight: 700;
+}
+
+.submenu__sep {
+  opacity: 0.6;
+}
+
+/* Desplegable: solo aparece flotando cuando NO es la línea permanente de
+   una vista /foto/*. Se activa con hover o :focus-within del grupo, y no
+   se cierra al mover el ratón hacia el propio submenú porque ambos
+   forman parte del mismo bloque sin huecos. */
+.nav__group .submenu--dropdown {
+  position: absolute;
+  z-index: 1; /* debajo de "Foto" (z-index 2) */
+  /* Pegado a "Foto": la caja empieza a media altura del link (queda detrás
+     de él), así no hay hueco por el que se cierre al bajar el ratón. Para
+     acercarlo/alejarlo, cambia este porcentaje. */
+  top: 45%;
+  /* Anclado por la derecha (no por la izquierda): "Foto" vive pegado al
+     borde derecho del header, así que anclar por la izquierda hacía que
+     el desplegable (más ancho que el link) se saliera de la pantalla. */
+  right: 0;
+  /* Sin relleno a la derecha: la caja termina justo donde termina "Foto" y
+     no tapa "| Producción" (que queda a su altura por el top: 45%). */
+  padding: 0.4em 0 0.6em var(--gutter);
+  background: var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility 0s var(--dur);
+}
+
+.nav__group:hover .submenu--dropdown,
+.nav__group:focus-within .submenu--dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease), visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__group:hover .submenu--dropdown,
+  .nav__group:focus-within .submenu--dropdown {
+    transform: none;
+  }
+}
+
+/* ---------- Estructura de página interior ---------- */
+.page--interior {
+  padding-top: var(--header-h);
+}
+
+.page__content {
+  padding: 0 var(--gutter);
+}
+
+/* Placeholder de fase 1: cuerpo aún no implementado para esta vista. */
+.stub {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+  font-size: 1.1rem;
+  padding: 2em;
+}
+
+.stub__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
+  text-transform: uppercase;
+  margin: 0 0 0.4em;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    gap: 0.4em;
+  }
+}

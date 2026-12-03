@@ -1,0 +1,62 @@
+/* ==========================================================================
+   tokens.css — variables del sistema de diseño (spec sección 3)
+   Todas las medidas están calculadas sobre un lienzo de referencia de
+   1920×1080 e implementadas de forma fluida (clamp/vw) a partir de ese
+   valor. Los comentarios junto a cada variable indican el valor @1920.
+   ========================================================================== */
+
+:root {
+  /* ---------- Color (sección 3.2) ---------- */
+  /* No hay color de marca: la paleta la ponen las fotos. El chrome es
+     estrictamente blanco y negro. */
+  --bg: #ffffff; /* fondo de todas las vistas interiores */
+  --ink: #000000; /* texto sobre fondo claro */
+  --on-media: #ffffff; /* texto sobre foto/vídeo */
+
+  --veil-idle: rgba(0, 0, 0, 0.5); /* tiles en reposo (home, categorías) */
+  --veil-hover: rgba(0, 0, 0, 0.55); /* tarjeta de proyecto al hacer hover */
+  --veil-lightbox: rgba(255, 255, 255, 0.85); /* velo blanco al abrir el visor */
+
+  /* ---------- Movimiento (sección 3.5) ---------- */
+  --dur: 350ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- Tipografía (sección 3.1) ---------- */
+  --font-sans: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Títulos: Fotografía / Producción, categorías, tarjetas de proyecto. */
+  --font-display: 'Ultra Condensed Sans', 'Arial Narrow', var(--font-sans);
+  /* Nombre "Laura Trejos" del header. */
+  --font-brand: 'Bellerose', Georgia, serif;
+  /* Resto del header: Foto | Produ | About | Contact y submenú de categorías. */
+  --font-nav: 'Alef', var(--font-sans);
+
+  /* Tamaños fluidos: clamp(mínimo, preferido en vw sobre 1920, máximo) */
+  --fs-wordmark: clamp(1.4rem, 2.1vw, 2.6rem); /* "Laura Trejos" en Bellerose */
+  --fs-nav: clamp(0.65rem, 0.85vw, 1rem); /* 16px @1920 — más sutil todavía */
+  --fs-submenu: clamp(0.6rem, 0.8vw, 0.95rem); /* 15px @1920 — igual o un pelín menos que --fs-nav */
+  --fs-section-title: clamp(2.75rem, 6.5625vw, 7.875rem); /* 126px @1920 — FOTOGRAFÍA / PRODUCCIÓN */
+  --fs-card-title: clamp(1.5rem, 2.9166vw, 3.5rem); /* 56px @1920 — tarjetas y categorías */
+  --fs-project-title: clamp(0.7rem, 0.78vw, 0.95rem); /* 15px @1920 — pequeño y discreto en la esquina */
+  --fs-about-title: clamp(0.85rem, 0.95vw, 1.15rem); /* 18px @1920 — pequeño, al estilo referencia */
+
+  /* ---------- Layout (sección 3.3) ---------- */
+  --gutter: clamp(12px, 1.8vw, 40px); /* mucho más ajustado que antes (108px): más foto, menos margen */
+  --header-h: clamp(52px, 5.5vw, 88px); /* alto del header, más compacto para pegar el logo a la esquina */
+  --submenu-h: clamp(30px, 2.2vw, 38px); /* alto de la segunda línea de submenú */
+
+  /* ---------- Rejillas (sección 3.4) ---------- */
+  --gap-mosaico: 0px; /* listado de proyectos / producciones */
+  --gap-collage: 0px; /* collage de proyecto */
+
+  /* ---------- Breakpoints (sección 8) como referencia en comentario;
+     custom properties no son válidas dentro de @media, así que los
+     valores literales se repiten en cada media query. */
+  --bp-desktop: 1200px;
+  --bp-tablet: 768px;
+}
+
+/* Radio de borde: 0 en absolutamente todo, sin sombras (salvo el modal de
+   vídeo de producción, ver componentes de esa vista). */
+* {
+  border-radius: 0;
+}

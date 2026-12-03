@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.cache/
+*.log
+
+# Capturas de comprobacion visual y ajustes locales de Claude Code
+.claude-shots/
+.claude/settings.local.json
+
+# Material de trabajo, no es parte de la web (el repo de GitHub Pages es publico)
+Laura Trejos.pdf
+PROMPT-claude-code-lauratrejos.md

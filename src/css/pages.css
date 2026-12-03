@@ -1,0 +1,822 @@
+/* ==========================================================================
+   pages.css — vistas interiores.
+   ========================================================================== */
+
+/* ---------- Home (sección 5.1) ---------- */
+.home-split {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.home-split__panel {
+  position: relative;
+  flex: 1 1 0; /* 50/50 fijo: el hover solo desoscurece y dispara su acción, no ensancha */
+  display: flex;
+  align-items: flex-end;
+  color: var(--on-media);
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.home-split__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* crea su propio stacking context: los z-index crecientes
+                 de cada slide (home.js) quedan confinados aquí dentro y
+                 nunca compiten con .home-split__title (z-index: 2) */
+}
+
+.home-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.home-slide.is-active {
+  opacity: 1;
+}
+
+.home-split__panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--veil-idle);
+  transition: opacity var(--dur) var(--ease);
+}
+
+.home-split__panel:hover::before,
+.home-split__panel:focus-within::before {
+  opacity: 0;
+}
+
+.home-split__title {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-display);
+  font-size: var(--fs-section-title);
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0 0 clamp(1rem, 3.85vw, 4.6rem) var(--gutter);
+  /* Legible también cuando el velo se quita (hover) sobre una imagen clara,
+     como un cartel con fondo blanco. */
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-split__panel::before,
+  .home-slide {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-split {
+    flex-direction: column;
+    height: 100vh;
+  }
+  .home-split__panel::before {
+    opacity: 0;
+  }
+  .home-split__title {
+    font-size: clamp(2.5rem, 11vw, 4rem);
+    margin-bottom: 1rem;
+  }
+}
+
+/* ---------- Tiles de categoría — acordeón (sección 5.2) ---------- */
+.tile-grid {
+  display: flex;
+  height: calc(100vh - var(--header-h)); /* ocupa todo el alto restante de la pantalla */
+}
+
+.tile {
+  position: relative;
+  flex: 1 1 0; /* ancho fijo: el hover solo desoscurece, no ensancha la tile */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-media);
+  text-decoration: none;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--veil-idle);
+  transition: opacity var(--dur) var(--ease);
+}
+
+.tile:hover::before,
+.tile:focus-visible::before {
+  opacity: 0;
+}
+
+.tile__title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
+  text-align: center;
+  text-transform: uppercase;
+  padding: 0 0.5em;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile::before {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .tile-grid {
+    flex-direction: column;
+    height: auto;
+  }
+  .tile {
+    flex: none;
+    height: 28vh;
+  }
+  .tile::before {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .tile-grid {
+    flex-wrap: wrap;
+    height: auto;
+  }
+  .tile {
+    flex: 1 1 50%;
+    height: 32vh;
+  }
+}
+
+/* ---------- About (sección 5.7) ---------- */
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  /* Sin padding superior: empieza a la misma altura que el mosaico de
+     fotos/produ (justo bajo el header). */
+  padding: 0 0 4rem; /* sin gutter lateral: el retrato va a sangre, como el mosaico */
+}
+
+/* El titular no debe meter hueco extra arriba: su borde superior alinea
+   con el del retrato. */
+.about__title {
+  margin-top: 0;
+  line-height: 1;
+}
+
+.about__portrait {
+  flex: 1 1 320px;
+  max-width: 45%;
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.about__portrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--veil-idle);
+  transition: opacity var(--dur) var(--ease);
+}
+
+.about__portrait:hover::before,
+.about__portrait:focus-within::before {
+  opacity: 0;
+}
+
+.about__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about__body {
+  flex: 1 1 400px;
+  max-width: 65ch;
+}
+
+.about__title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: var(--fs-about-title);
+  margin: 0 0 0.6em;
+}
+
+.about__body p {
+  font-size: clamp(1rem, 1.15vw, 1.5rem);
+  line-height: 1.6;
+  margin: 0 0 1.1em;
+}
+
+.about__clientes {
+  margin-top: 2em;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.about__clientes li {
+  display: inline;
+}
+
+.about__clientes li:not(:last-child)::after {
+  content: ' · ';
+}
+
+@media (max-width: 768px) {
+  .about__portrait {
+    max-width: 100%;
+  }
+  /* En una columna el texto sí necesita aire a los lados. */
+  .about__body {
+    padding: 0 var(--gutter);
+  }
+}
+
+/* ---------- Contact (sección 5.7) ---------- */
+.contact {
+  min-height: calc(100vh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.2em;
+}
+
+.contact__item {
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
+  text-decoration: none;
+  color: var(--ink);
+  opacity: 0.5;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.contact__item:hover,
+.contact__item:focus-visible {
+  opacity: 1;
+}
+
+.contact__availability {
+  font-size: clamp(1rem, 1.15vw, 1.375rem);
+  margin-top: 1em;
+  color: var(--ink);
+}
+
+/* ---------- Mosaico de 2 columnas (secciones 5.3 y 5.6) ------------------
+   Cada columna preserva el orden de asignación (algoritmo de columna más
+   corta, ver scripts/lib/masonry.js). En móvil las columnas se
+   "desenvuelven" (display:contents) y el `order` inline de cada tile
+   restaura el orden real de lectura en una sola columna. ------------------ */
+.masonry {
+  display: flex;
+  gap: var(--gap-mosaico);
+  /* padding: clamp(2.5rem, 6vh, 5rem) 0; */
+}
+
+.masonry-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-mosaico);
+}
+
+.mosaic-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.mosaic-tile picture,
+.mosaic-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mosaic-tile__veil {
+  position: absolute;
+  inset: 0;
+  background: var(--veil-hover);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.mosaic-tile:hover .mosaic-tile__veil,
+.mosaic-tile:focus-within .mosaic-tile__veil,
+.mosaic-tile:focus-visible .mosaic-tile__veil {
+  opacity: 1;
+}
+
+.mosaic-tile__info {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.1em;
+  color: var(--on-media);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+  padding: 1em;
+}
+
+.mosaic-tile:hover .mosaic-tile__info,
+.mosaic-tile:focus-within .mosaic-tile__info,
+.mosaic-tile:focus-visible .mosaic-tile__info {
+  opacity: 1;
+}
+
+/* Tarjetas de foto y produ, mismo estilo: TÍTULO grande en mayúsculas
+   (la Ultra Condensed no tiene minúsculas: en minúscula las dibuja como
+   versalitas y queda raro) y, debajo, líneas pequeñas en Alef
+   (foto: subtítulo; produ: tipo y cargo). */
+.mosaic-tile__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-card-title);
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin-bottom: 0.15em;
+}
+
+.mosaic-tile__sub {
+  font-family: var(--font-nav);
+  font-size: calc(var(--fs-card-title) * 0.3);
+  line-height: 1.4;
+}
+
+@media (max-width: 767px) {
+  .masonry {
+    display: flex;
+    flex-direction: column;
+  }
+  .masonry-col {
+    display: contents;
+  }
+  .mosaic-tile {
+    margin-bottom: var(--gap-mosaico);
+  }
+  /* En táctil no hay hover: título/lugar siempre visibles bajo la foto. */
+  .mosaic-tile__veil {
+    display: none;
+  }
+  .mosaic-tile__info {
+    position: static;
+    opacity: 1;
+    color: var(--ink);
+    align-items: flex-start;
+    text-align: left;
+    padding: 0.5em 0 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .masonry {
+    gap: 16px;
+  }
+  .masonry-col {
+    gap: 16px;
+  }
+}
+
+/* ---------- Collage justificado de proyecto (sección 5.5) ----------------
+   Fila de altura fluida (--collage-row-h, escalada desde 380px@1920) con
+   flex-grow = aspect-ratio en cada foto: el reparto de anchos es correcto
+   en cualquier ancho de viewport sin recalcular por breakpoint (ver
+   comentario en build.js/renderCollageRows). Todas las filas, también la
+   última, ocupan exactamente el ancho de la pantalla (ver justified.js). -- */
+.collage {
+  /* --collage-row-h: clamp(160px, 19.79vw, 420px); */
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-collage);
+  padding-top: 0;
+}
+
+.collage-row {
+  display: flex;
+  gap: var(--gap-collage);
+  /* --row-scale (inline, por fila — ver build.js/justified.js) hace que el
+     alto sea irregular según las fotos de cada fila, no un valor fijo. */
+  height: calc(var(--collage-row-h) * var(--row-scale, 1));
+}
+
+.collage-item {
+  margin: 0; /* <figure> trae 1em 40px por defecto del UA stylesheet —
+                sin resetear, esos 80px/foto le "robaban" ancho real a la
+                fila y el flex-grow nunca llegaba a rellenarla del todo */
+  overflow: hidden;
+  min-width: 0;
+}
+
+.collage-item__picture {
+  display: block; /* <picture> es inline por defecto: sin esto, width/height
+                      100% no hacen nada y el flex-grow no rellena la fila */
+}
+
+.collage-item__picture,
+.collage-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+.collage--cover-only img {
+  width: 100%;
+  height: auto;
+}
+
+.collage__pending-note {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+  color: var(--ink);
+  opacity: 0.7;
+}
+
+@media (max-width: 767px) {
+  .collage-row {
+    height: auto;
+    flex-wrap: wrap;
+  }
+  .collage-item {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    aspect-ratio: auto;
+  }
+  .collage-item__picture,
+  .collage-item img {
+    height: auto;
+  }
+}
+
+/* Título fijo de la vista de proyecto (sección 5.5): claro sobre fotos
+   oscuras, oscuro sobre el fondo aclarado del visor — mix-blend-mode con
+   fallback a color sólido si el navegador no lo soporta. */
+.project-title {
+  position: fixed;
+  left: var(--gutter);
+  bottom: clamp(8px, 0.8vw, 16px);
+  z-index: 50;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-project-title);
+  text-transform: uppercase;
+  color: var(--ink);
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+
+/* Con el visor abierto, el mix-blend-mode de abajo ya no compara contra las
+   fotos del collage sino contra el velo del visor (z-index superior) — se
+   ve negro plano en vez de contrastar. Más simple ocultarlo mientras tanto. */
+.lightbox-open .project-title {
+  opacity: 0;
+}
+
+@supports (mix-blend-mode: difference) {
+  .project-title {
+    color: #fff;
+    mix-blend-mode: difference;
+  }
+}
+
+/* ---------- Lightbox / visor (sección 5.5) ---------- */
+.lightbox {
+  position: fixed;
+  /* Centrado en el área visible de la sección de fotos, debajo del header
+     (que ya cubre esa franja por su cuenta, z-index 300 > 200), no en todo
+     el viewport — si no, la foto quedaría desplazada hacia abajo. */
+  top: var(--header-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--veil-lightbox);
+  z-index: -1;
+}
+
+.lightbox__stage {
+  max-width: 55vw;
+  max-height: 70vh;
+  display: flex;
+  cursor: zoom-in;
+}
+
+.lightbox__stage.is-zoomed {
+  cursor: grab;
+  /* La ventana de visualización NO crece — solo el transform: scale() de
+     la imagen de dentro. Antes quitábamos aquí el max-width/max-height, así
+     que la base sobre la que escalaba pasaba a ser la resolución nativa de
+     la foto (a veces miles de px), y el "zoom" se sentía como que ocupaba
+     media pantalla de golpe en vez de una ampliación controlada. */
+  overflow: hidden;
+}
+
+.lightbox__stage.is-zoomed:active {
+  cursor: grabbing;
+}
+
+.lightbox__stage img {
+  max-width: 55vw;
+  max-height: 70vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform var(--dur) var(--ease);
+  user-select: none;
+  -webkit-user-drag: none; /* Safari: complementa draggable="false" (lightbox.js)
+    para que arrastrar-para-hacer-pan no dispare el gesto nativo de arrastrar
+    la imagen, que se comía el mouseup y rompía el paneo */
+}
+
+/* Sin transición SOLO mientras se arrastra de verdad (paneo con el ratón o
+   la barra de zoom) — el nivel de zoom en sí (click/rueda/soltar la barra)
+   sí anima suave; si no, el paneo "se resiste" y se siente con retraso. */
+.lightbox__stage.is-panning img {
+  transition: none;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: clamp(16px, 2vw, 32px);
+  right: clamp(16px, 2vw, 32px);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.lightbox__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2.5rem;
+  line-height: 1;
+  color: #333;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0.5em;
+}
+
+.lightbox__arrow--prev {
+  left: clamp(10px, 2.8vw, 54px);
+}
+
+.lightbox__arrow--next {
+  right: clamp(10px, 2.8vw, 54px);
+}
+
+@media (max-width: 767px) {
+  .lightbox__stage,
+  .lightbox__stage img {
+    max-width: 92vw;
+    max-height: 80vh;
+  }
+}
+
+/* Visor ampliado (click sobre la foto): pantalla completa, POR ENCIMA del
+   header (z-index > 300), foto a todo el alto del viewport; solo deja hueco
+   lateral para las flechas. La barra de zoom flota encima de la foto con
+   un fondo claro para que se lea sobre cualquier imagen. */
+.lightbox.is-expanded {
+  top: 0;
+  z-index: 400;
+}
+
+.lightbox.is-expanded .lightbox__stage,
+.lightbox.is-expanded .lightbox__stage img {
+  max-width: calc(100vw - 2 * clamp(56px, 7vw, 130px));
+  max-height: 100vh;
+  max-height: 100dvh;
+}
+
+.lightbox.is-expanded .lightbox__zoombar {
+  z-index: 1;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.lightbox.is-expanded .lightbox__stage:not(.is-zoomed) {
+  cursor: zoom-out;
+}
+
+@media (max-width: 767px) {
+  .lightbox.is-expanded .lightbox__stage,
+  .lightbox.is-expanded .lightbox__stage img {
+    max-width: 100vw;
+  }
+}
+
+/* ---------- Barra de zoom del visor ----------
+   Sutil, sin caja/fondo — misma estética discreta que las flechas de
+   paso de fotos (color #333, sin borde ni sombra). */
+.lightbox__zoombar {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(16px, 2.5vw, 40px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: #333;
+}
+
+.lightbox__zoombar[hidden] {
+  display: none;
+}
+
+.lightbox__zoom-icon {
+  font-size: 0.8rem;
+  line-height: 1;
+  opacity: 0.6;
+  user-select: none;
+}
+
+.lightbox__zoom-range {
+  width: clamp(80px, 10vw, 140px);
+  height: 2px;
+  accent-color: #333;
+  opacity: 0.75;
+  cursor: pointer;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.lightbox__zoombar:hover .lightbox__zoom-range,
+.lightbox__zoom-range:focus-visible {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .lightbox__zoombar {
+    bottom: 10px;
+    gap: 0.4em;
+  }
+  .lightbox__zoom-range {
+    width: 28vw;
+  }
+}
+
+/* ---------- Modal de producción (sección 5.6) ----------------------------
+   Única excepción a "radio 0 / sin sombras" de todo el sitio. ------------- */
+/* Pantalla completa sobre fondo oscuro (también por encima del header,
+   z-index > 300). El vídeo ocupa casi todo el alto: deja abajo una franja
+   para el título/tipo, que van abajo a la derecha. */
+.produ-modal {
+  --produ-caption-h: clamp(64px, 9vh, 110px);
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 24px var(--produ-caption-h);
+}
+
+.produ-modal[hidden] {
+  display: none;
+}
+
+.produ-modal__veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+}
+
+.produ-modal__card {
+  position: relative;
+  width: min(100%, calc((100vh - 24px - var(--produ-caption-h)) * 16 / 9));
+  width: min(100%, calc((100dvh - 24px - var(--produ-caption-h)) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.produ-modal__card,
+.produ-modal__card * {
+  border-radius: 12px;
+}
+
+.produ-modal__player {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.95rem;
+  text-align: center;
+  padding: 1.5em;
+}
+
+.produ-modal__player iframe,
+.produ-modal__player video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+  background: #000;
+}
+
+.produ-modal__player:has(iframe, video) {
+  padding: 0;
+}
+
+.produ-modal__caption {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(12px, 2vh, 28px);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  color: #fff;
+  font-family: var(--font-display);
+  line-height: 1.2;
+}
+
+.produ-modal__title {
+  font-size: clamp(1.1rem, 1.7vw, 1.9rem);
+  text-transform: uppercase;
+}
+
+.produ-modal__tipo {
+  font-family: var(--font-nav);
+  font-size: clamp(0.75rem, 0.9vw, 1rem);
+  opacity: 0.75;
+}
+
+.produ-modal__close {
+  position: absolute;
+  top: clamp(12px, 1.5vw, 24px);
+  right: clamp(16px, 2vw, 32px);
+  z-index: 1;
+  font-size: 2rem;
+  line-height: 1;
+  color: #fff;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .produ-modal {
+    padding: 56px 0 var(--produ-caption-h);
+  }
+}

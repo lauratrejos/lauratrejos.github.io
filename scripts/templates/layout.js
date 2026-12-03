@@ -1,5 +1,17 @@
 import { escapeHtml, classNames } from '../lib/render.js';
 
+// Fuentes que usan todas las páginas: se piden desde el <head>, en paralelo
+// con el CSS, en vez de esperar a que el CSS se descargue y se lea. Con
+// font-display: block (fonts.css) el texto no se pinta con otra fuente
+// mientras tanto.
+const FONT_PRELOADS = [
+  '/assets/fonts/bellerose/Bellerose.woff2', // nombre del header
+  '/assets/fonts/alef/alef-400-latin.woff2', // menú
+  '/assets/fonts/alef/alef-700-latin.woff2', // menú, elemento activo
+  '/assets/fonts/ultra_condensed_san/UltraCondensedSansSerif.woff2', // títulos
+  '/assets/fonts/open-sans/open-sans-latin.woff2', // texto
+];
+
 /**
  * Cabecera fija (sección 4). `nav` controla qué variante se pinta:
  *  - home: true            → solo "About | Contact", texto blanco sobre foto/vídeo.
@@ -82,6 +94,7 @@ export function layout({ site, title, description, nav, categorias, pageClass, b
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description || site.meta.description)}">
+${FONT_PRELOADS.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/base.css">

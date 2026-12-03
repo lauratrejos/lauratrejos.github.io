@@ -139,8 +139,10 @@ ul {
   color: var(--ink);
   text-decoration: none;
   /* Bellerose trae mucho hueco inferior en sus métricas: sin esto el nombre
-     queda más bajo que el menú de la derecha. */
-  transform: translateY(-0.3em);
+     queda más bajo que el centro del header. Medido sobre la tinta real
+     (de lo alto de la "L" a la línea base); al ir en em vale para
+     cualquier tamaño de --fs-wordmark. */
+  transform: translateY(-0.41em);
 }
 
 .site-header--on-media .wordmark {

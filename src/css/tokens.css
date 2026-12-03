@@ -31,9 +31,11 @@
   --font-nav: 'Alef', var(--font-sans);
 
   /* Tamaños fluidos: clamp(mínimo, preferido en vw sobre 1920, máximo) */
-  --fs-wordmark: clamp(1.4rem, 2.1vw, 2.6rem); /* "Laura Trejos" en Bellerose */
-  --fs-nav: clamp(0.65rem, 0.85vw, 1rem); /* 16px @1920 — más sutil todavía */
-  --fs-submenu: clamp(0.6rem, 0.8vw, 0.95rem); /* 15px @1920 — igual o un pelín menos que --fs-nav */
+  /* Header: tamaño máximo a partir de ~1200px de ancho; por debajo encoge
+     para que nombre y menú quepan en una línea en móvil. */
+  --fs-wordmark: clamp(1.4rem, 4vw, 3rem); /* "Laura Trejos" en Bellerose — 48px */
+  --fs-nav: clamp(0.65rem, 1.33vw, 1rem); /* 16px */
+  --fs-submenu: clamp(0.6rem, 1.2vw, 0.9rem); /* 14,4px — un pelín menos que --fs-nav */
   --fs-section-title: clamp(2.75rem, 6.5625vw, 7.875rem); /* 126px @1920 — FOTOGRAFÍA / PRODUCCIÓN */
   --fs-card-title: clamp(1.5rem, 2.9166vw, 3.5rem); /* 56px @1920 — tarjetas y categorías */
   --fs-project-title: clamp(0.7rem, 0.78vw, 0.95rem); /* 15px @1920 — pequeño y discreto en la esquina */
